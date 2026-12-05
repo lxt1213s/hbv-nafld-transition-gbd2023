@@ -16,10 +16,13 @@ exact export parameters and for the SHA-256 hash of each input file.
 | `tableS5.csv` | Reconciliation of the GBD-implied population with the UN World Population Prospects 2024 (totals, then age bands) | Table S5 |
 | `tableS6.csv` | Calibration of the within-cause cross-band correlation: seed stability of the interval width, then the rho grid | Table S6 |
 | `tableS7.csv` | Sensitivity of scenario C to the assumed YLD multiplier | Table S7 |
+| `tableS10.csv` | Sensitivity of the four components and of the LDTI change to the correlation assumed between the two causes | Table S10 |
+| `tableS11.csv` | Three-factor decomposition with one common age structure | Table S11 |
 | `scenarios_2035.csv` | Projected LDTI in 2035 under scenarios A, B and C, for each of the four fit windows | Figure 4, Results 3.6 |
 
 `tableS5.csv` and `tableS6.csv` each contain two blocks separated by a blank line (Panel A,
-then Panel B), matching how the tables appear in the appendix.
+then Panel B), matching how the tables appear in the appendix. `tableS10.csv` and
+`tableS11.csv` are written by `code/structure_checks.py`.
 
 Regenerating these files: the scripts in `code/` write the console logs archived in
 `output/`; the tables in this folder were exported from those logs and from the analysis

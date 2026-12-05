@@ -1,0 +1,7 @@
+Factor,Point estimate (pp),Approximate 95% UI (pp)
+HBV age-specific rates,+5.11,+4.54 to +5.83
+NAFLD age-specific rates,+0.17,-0.07 to +0.32
+"Age structure, both causes",+1.14,+0.90 to +1.46
+Sum,+6.42,equals the change in the index
+
+note:,Three-factor decomposition with one common age-structure change. The four-component split in Table 1 is the other convention; both sum to the same total change.
