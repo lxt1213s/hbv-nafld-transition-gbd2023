@@ -35,6 +35,20 @@ Download from the [GBD Results Tool](https://vizhub.healthdata.org/gbd-results/)
 
 **Cause-name note.** The GBD 2023 Results Tool shows cause `1028` as *NASH-related disease burden* in the Chinese locale and *Total burden related to Non-alcoholic fatty liver disease (NAFLD)* in the English locale; the two labels refer to the same cause ID (the level-3 aggregate of NAFLD cirrhosis and liver cancer). This study keeps the GBD label "NAFLD" and does **not** equate it with the newer clinical term "MASLD".
 
+### Rebuilding an input file from scratch
+
+The exports are not redistributed, so a new user has to re-create them. For any row of the table above:
+
+1. Open the [GBD Results Tool](https://vizhub.healthdata.org/gbd-results/) and select release **GBD 2023**.
+2. Set **Location** to `Global` only; **Sex** to `Both`; **Age** to the groups named in the row (19 five-year bands, or `All ages` (22) / `Age-standardized` (27) where the row says so).
+3. Set **Measure** and **Metric** as in the row (DALYs = measure id 2, Deaths = 1; Number = metric id 1, Rate = 3).
+4. Select the **Cause** by ID — `1026` HBV, `1027` HCV, `1028` NAFLD — not by name, because the display name differs between the Chinese and English locales.
+5. Set the **Year** range from the row and download the CSV; rename it to the target filename in `data/`.
+6. Check the file against the SHA-256 above where one is recorded. If the hash differs but the analysis still has to run, `code/config.py` and the scripts read columns by position-independent name (`measure_id`, `metric_id`, `age_id`, `cause_id`, `year`, `val`, `upper`, `lower`), so a re-export with the same filters will load; only the numbers can shift if IHME has since revised the release.
+
+Access is free of charge under the IHME terms of use (non-commercial use, attribution); the tool requires a short registration before download.
+
+
 ### Population — United Nations World Population Prospects 2024
 
 Medium variant, population by 5-year age group and sex, 1950–2100, re-binned into the 19 GBD age bands by `code/wpp_build.py` and `code/wpp_final.py` (Global only).
